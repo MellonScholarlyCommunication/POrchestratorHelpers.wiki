@@ -17,6 +17,21 @@ cat etc/dev/alice.json
 }
 ```
 
+## Upload rules to remote Solid servers
+
+For the experiment remote Solid servers are used to store the N3 business rules. Use the `make` to upload the rules to the
+demonstration server:
+
+* `make archivator-upload`
+* `make registrator-upload`
+
+## Download rules from the remote Solid server
+
+On a production machine these rules can be downloaded to the correct working directory using a `make` command:
+
+* `make archivator-download`
+* `make registrator-download` 
+
 * `me` : is the WebId of alice
 * `output` : is the directory where the parsed N3 rules should be stored
 * `n3`: is the input directory for all Alice-s business rules
