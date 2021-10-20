@@ -37,3 +37,13 @@ On a production machine these rules can be downloaded to the correct working dir
 * `n3`: is the input directory for all Alice-s business rules
 
 The command `make rules` will parse all the rules defined by the configuration files using the [Mustache](https://www.npmjs.com/package/mustache) template engine.
+
+## Test the rules
+
+Use the `bin/test_rules.sh` to check what happens when the Orchestrator run a folder of rules against a remote URL.
+E.g.
+
+```
+# Run a notification against all Alice rules
+bin/test_rules.sh http://the.location.of.a/notification.json. local/orchestator/alice
+```
