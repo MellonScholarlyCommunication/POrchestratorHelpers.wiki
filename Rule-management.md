@@ -1,0 +1,24 @@
+## How to add a rule
+
+All the N3 rules are stored in the `n3/` folder. Create a new rule by adding a N3 document to this directory.
+
+General rules that work for all are in the main directory. Rules that are specific for a service hub are defined
+in the subdirectories (e.g. `n3/archivator`).
+
+The `etc` directory contains for the developent `dev` and production `prod` environment configuration files that
+can be used in the N3 documents:
+
+```
+cat etc/dev/alice.json
+{
+    "me"      : "http://localhost:2000/alice/card.ttl#me",
+    "output"  : "local/orchestrator/alice" ,
+    "input"   : ["n3"] 
+}
+```
+
+* `me` : is the WebId of alice
+* `output` : is the directory where the parsed N3 rules should be stored
+* `n3`: is the input directory for all Alice-s business rules
+
+The command `make rules` will parse all the rules defined by the configuration files using the [Mustache](https://www.npmjs.com/package/mustache) template engine.
